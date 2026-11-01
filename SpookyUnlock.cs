@@ -1,5 +1,18 @@
 // SpookyUnlock: seasonal effects that fly or fall over the desktop when you unlock Windows.
-//   SpookyUnlock.exe                -> settings window (also installs, when not installed yet)
+// Copyright (C) 2026 酷通工具箱
+//
+// This program is free software: you can redistribute it and/or modify it under the terms of
+// the GNU General Public License as published by the Free Software Foundation, either version 3
+// of the License, or (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+// without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+// See the GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License along with this program.
+// If not, see <https://www.gnu.org/licenses/>.
+//
+//   SpookyUnlock.exe               -> settings window (also installs, when not installed yet)
 //   SpookyUnlock.exe --play         -> play the overlay (what the unlock task runs)
 //        [--theme halloween|christmas|spring] [--sober|--full] [--sound|--mute]
 //        [--amount x] [--duration s] [--opacity x] [--nodelay]    override the saved settings
@@ -36,6 +49,7 @@ using WinForms = System.Windows.Forms;
 [assembly: AssemblyTitle("SpookyUnlock")]
 [assembly: AssemblyProduct("SpookyUnlock")]
 [assembly: AssemblyDescription("Seasonal effects that play over the desktop when you unlock Windows")]
+[assembly: AssemblyCopyright("Copyright (C) 2026 酷通工具箱. Licensed under the GNU GPL v3 or later.")]
 [assembly: AssemblyVersion("1.2.0.0")]
 [assembly: AssemblyFileVersion("1.2.0.0")]
 
@@ -1229,7 +1243,7 @@ namespace SpookyUnlock
     <Style x:Key='Label' TargetType='TextBlock'>
       <Setter Property='FontSize' Value='11'/>
       <Setter Property='FontWeight' Value='SemiBold'/>
-      <Setter Property='Foreground' Value='{DynamicResource Label}'/>
+      <Setter Property='Foreground' Value='{DynamicResource LabelText}'/>
       <Setter Property='Margin' Value='0,0,0,8'/>
     </Style>
     <Style x:Key='Card' TargetType='RadioButton'>
@@ -1378,7 +1392,7 @@ namespace SpookyUnlock
     <Style x:Key='Link' TargetType='Button'>
       <Setter Property='Cursor' Value='Hand'/>
       <Setter Property='FocusVisualStyle' Value='{x:Null}'/>
-      <Setter Property='Foreground' Value='{DynamicResource Label}'/>
+      <Setter Property='Foreground' Value='{DynamicResource LabelText}'/>
       <Setter Property='Template'><Setter.Value>
         <ControlTemplate TargetType='Button'>
           <Border Background='Transparent' Padding='0,9'>
@@ -1498,6 +1512,9 @@ namespace SpookyUnlock
           <Button x:Name='Apply' Style='{StaticResource Primary}' Content='Install'/>
         </StackPanel>
       </Grid>
+
+      <TextBlock Margin='0,14,0,0' FontSize='11' Foreground='{DynamicResource LabelText}' TextWrapping='Wrap'
+                 Text='SpookyUnlock 1.2. Copyright (C) 2026 酷通工具箱. Free software under the GNU GPL v3 or later, with ABSOLUTELY NO WARRANTY. Not affiliated with Microsoft.'/>
     </StackPanel>
   </StackPanel>
 </Window>";
@@ -1507,7 +1524,7 @@ namespace SpookyUnlock
             Action<string, Color> set = (key, c) => r[key] = new SolidColorBrush(c);
             set("Bg", p.Bg); set("Surface", p.Surface); set("Line", p.Line); set("LineHover", p.LineHover);
             set("Accent", p.Accent); set("AccentHover", p.AccentHover); set("AccentPressed", p.AccentPressed);
-            set("OnAccent", p.OnAccent); set("Text", p.Text); set("Muted", p.Muted); set("Label", p.Label);
+            set("OnAccent", p.OnAccent); set("Text", p.Text); set("Muted", p.Muted); set("LabelText", p.Label);
             set("Focus", p.Focus); set("Checked", p.Checked); set("Status", p.Status);
         }
 
@@ -1739,7 +1756,7 @@ namespace SpookyUnlock
                 var saved = Settings.Load();
                 var savedTi = ThemeInfo.Of(saved.Theme);
                 setupPanel.Visibility = installed == null ? Visibility.Visible : Visibility.Collapsed;
-                dot.Fill = installed != null ? good : (Brush)win.Resources["Label"];
+                dot.Fill = installed != null ? good : (Brush)win.Resources["LabelText"];
                 status.Text = installed == null ? "Not installed yet. Choose a folder, then press Install."
                     : "Installed in " + System.IO.Path.GetDirectoryName(installed) + ". " + savedTi.Name + ": "
                       + (saved.Sober ? savedTi.CalmName : savedTi.IntenseName) + " plays when you unlock"

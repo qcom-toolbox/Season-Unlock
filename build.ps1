@@ -1,5 +1,9 @@
 # Builds SpookyUnlock.exe (with its bat icon) using the C# compiler that ships with Windows.
 # Then double-click SpookyUnlock.exe to install and configure it.
+#
+# Copyright (C) 2026 酷通工具箱
+# This file is part of SpookyUnlock, licensed under the GNU General Public License v3 or later.
+# It comes with ABSOLUTELY NO WARRANTY. See the LICENSE file for details.
 param([string]$Out)   # optional output path, e.g. when SpookyUnlock.exe here is open and locked
 $ErrorActionPreference = 'Stop'
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path

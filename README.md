@@ -66,4 +66,24 @@ Use **Uninstall** in the app, or uninstall it from **Settings › Apps › Insta
 
 ## Antivirus note
 
-The exe is unsigned and sets up a task that runs when you unlock, which antivirus software watches closely. The installer avoids the patterns that look like malware: it never runs from a temp folder, starts helper processes or deletes itself. Even so, a new build may occasionally be flagged.
+The exe is unsigned and sets up a task that runs when you unlock, which antivirus software watches closely. The installer avoids the patterns that look like malware: it never runs from a temp folder, starts helper processes or deletes itself. Even so, a new build may occasionally be flagged. See [SECURITY.md](SECURITY.md).
+
+## Privacy
+
+SpookyUnlock collects no data and never connects to the internet. [PRIVACY.md](PRIVACY.md) lists everything it stores on your PC.
+
+## License
+
+Copyright (C) 2026 酷通工具箱
+
+SpookyUnlock is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+## Disclaimer
+
+SpookyUnlock is distributed in the hope that it will be useful, but **WITHOUT ANY WARRANTY**; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. You use it at your own risk. See the GNU General Public License for details.
+
+The effects include flashing, fast-moving and screen-darkening animation. If you are sensitive to flashing or motion, use a calm mode, or turn SpookyUnlock off.
+
+## Trademarks
+
+SpookyUnlock is an independent project. It is not affiliated with, endorsed by or sponsored by Microsoft. Windows is a trademark of the Microsoft group of companies. All other names are the property of their respective owners.
