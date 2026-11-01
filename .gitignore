@@ -1,0 +1,3 @@
+# Build output: run build.ps1 to recreate these
+*.exe
+icon.ico
