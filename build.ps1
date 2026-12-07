@@ -1,13 +1,13 @@
-# Builds SpookyUnlock.exe (with its bat icon) using the C# compiler that ships with Windows.
-# Then double-click SpookyUnlock.exe to install and configure it.
+# Builds SeasonUnlock.exe (with its bat icon) using the C# compiler that ships with Windows.
+# Then double-click SeasonUnlock.exe to install and configure it.
 #
 # Copyright (C) 2026 酷通工具箱
-# This file is part of SpookyUnlock, licensed under the GNU General Public License v3 or later.
+# This file is part of Season Unlock, licensed under the GNU General Public License v3 or later.
 # It comes with ABSOLUTELY NO WARRANTY. See the LICENSE file for details.
-param([string]$Out)   # optional output path, e.g. when SpookyUnlock.exe here is open and locked
+param([string]$Out)   # optional output path, e.g. when SeasonUnlock.exe here is open and locked
 $ErrorActionPreference = 'Stop'
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
-if (-not $Out) { $Out = Join-Path $dir 'SpookyUnlock.exe' }
+if (-not $Out) { $Out = Join-Path $dir 'SeasonUnlock.exe' }
 Add-Type -AssemblyName PresentationCore, WindowsBase
 
 # --- icon: black bat on an orange moon, as a PNG-compressed .ico ---
@@ -62,8 +62,8 @@ $ico = Join-Path $dir 'icon.ico'
 # --- compile ---
 $fw  = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319"
 $wpf = "$fw\WPF"
-& "$fw\csc.exe" /nologo /target:winexe /optimize+ "/out:$Out" "/win32icon:$ico" "/resource:$ico,SpookyUnlock.ico" `
+& "$fw\csc.exe" /nologo /target:winexe /optimize+ "/out:$Out" "/win32icon:$ico" "/resource:$ico,SeasonUnlock.ico" `
     "/r:$wpf\PresentationFramework.dll" "/r:$wpf\PresentationCore.dll" "/r:$wpf\WindowsBase.dll" "/r:$fw\System.Xaml.dll" "/r:$fw\System.Windows.Forms.dll" `
-    (Join-Path $dir 'SpookyUnlock.cs')
+    (Join-Path $dir 'SeasonUnlock.cs')
 if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
-Write-Host 'Built SpookyUnlock.exe. Double-click it to install or change settings.' -ForegroundColor DarkYellow
+Write-Host 'Built SeasonUnlock.exe. Double-click it to install or change settings.' -ForegroundColor DarkYellow

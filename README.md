@@ -1,4 +1,4 @@
-# SpookyUnlock
+# Season Unlock
 
 Seasonal effects that play over your desktop for a few seconds every time you unlock Windows. The overlay is transparent and click-through, so it never gets in your way.
 
@@ -19,21 +19,21 @@ Needs only Windows 10 or 11. It uses the C# compiler that ships with the .NET Fr
 powershell -ExecutionPolicy Bypass -File .\build.ps1
 ```
 
-This creates `SpookyUnlock.exe` and its bat icon next to the script.
+This creates `SeasonUnlock.exe` and its bat icon next to the script.
 
 ## Install
 
-Double-click `SpookyUnlock.exe`. When it isn't installed yet, the window has an **Install** section:
+Double-click `SeasonUnlock.exe`. When it isn't installed yet, the window has an **Install** section:
 
-- choose the folder (default `%LOCALAPPDATA%\Programs\SpookyUnlock`)
+- choose the folder (default `%LOCALAPPDATA%\Programs\SeasonUnlock`)
 - choose whether to add Start Menu and desktop shortcuts
 - press **Install**
 
-It installs for your user only and doesn't need admin rights. SpookyUnlock then shows up in **Settings › Apps › Installed apps**.
+It installs for your user only and doesn't need admin rights. Season Unlock then shows up in **Settings › Apps › Installed apps**.
 
 ## Settings
 
-Open **SpookyUnlock** from the Start Menu to change them. **Preview** plays the effect right away, and **Save** keeps it for your next unlock.
+Open **Season Unlock** from the Start Menu to change them. **Preview** plays the effect right away, and **Save** keeps it for your next unlock.
 
 - **Theme** and **animation** (intense or calm). The window's colors and header change with the theme.
 - **Amount**: 0.25× to 3× the default number of bats, flakes, petals, bubbles or fireflies
@@ -46,19 +46,19 @@ Open **SpookyUnlock** from the Start Menu to change them. **Preview** plays the 
 ## Command line
 
 ```
-SpookyUnlock.exe                          settings window (installs when not installed yet)
-SpookyUnlock.exe --play                   play with the saved settings (what the unlock task runs)
+SeasonUnlock.exe                          settings window (installs when not installed yet)
+SeasonUnlock.exe --play                   play with the saved settings (what the unlock task runs)
     [--theme halloween|christmas|spring|summer] [--full|--sober] [--sound|--mute]
     [--amount x] [--duration s] [--opacity x] [--nodelay]
-SpookyUnlock.exe --install [--to folder]  install with the saved settings and a Start Menu shortcut
-SpookyUnlock.exe --uninstall              uninstall
+SeasonUnlock.exe --install [--to folder]  install with the saved settings and a Start Menu shortcut
+SeasonUnlock.exe --uninstall              uninstall
 ```
 
 ## How it works
 
-- A scheduled task with a *session unlock* trigger runs `SpookyUnlock.exe --play` for your user. It's registered through the Task Scheduler API.
+- A scheduled task with a *session unlock* trigger runs `SeasonUnlock.exe --play` for your user. It's registered through the Task Scheduler API.
 - The overlay is a borderless, topmost, transparent WPF window covering all monitors. It's marked click-through and never takes focus, and it closes itself when the effect ends.
-- Settings live in `%LOCALAPPDATA%\SpookyUnlock\settings.ini`.
+- Settings live in `%LOCALAPPDATA%\SeasonUnlock\settings.ini`.
 
 ## Uninstall
 
@@ -70,20 +70,20 @@ The exe is unsigned and sets up a task that runs when you unlock, which antiviru
 
 ## Privacy
 
-SpookyUnlock collects no data and never connects to the internet. [PRIVACY.md](PRIVACY.md) lists everything it stores on your PC.
+Season Unlock collects no data and never connects to the internet. [PRIVACY.md](PRIVACY.md) lists everything it stores on your PC.
 
 ## License
 
 Copyright (C) 2026 酷通工具箱
 
-SpookyUnlock is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+Season Unlock is free software: you can redistribute it and/or modify it under the terms of the [GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
 ## Disclaimer
 
-SpookyUnlock is distributed in the hope that it will be useful, but **WITHOUT ANY WARRANTY**; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. You use it at your own risk. See the GNU General Public License for details.
+Season Unlock is distributed in the hope that it will be useful, but **WITHOUT ANY WARRANTY**; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. You use it at your own risk. See the GNU General Public License for details.
 
-The effects include flashing, fast-moving and screen-darkening animation. If you are sensitive to flashing or motion, use a calm mode, or turn SpookyUnlock off.
+The effects include flashing, fast-moving and screen-darkening animation. If you are sensitive to flashing or motion, use a calm mode, or turn Season Unlock off.
 
 ## Trademarks
 
-SpookyUnlock is an independent project. It is not affiliated with, endorsed by or sponsored by Microsoft. Windows is a trademark of the Microsoft group of companies. All other names are the property of their respective owners.
+Season Unlock is an independent project. It is not affiliated with, endorsed by or sponsored by Microsoft. Windows is a trademark of the Microsoft group of companies. All other names are the property of their respective owners.

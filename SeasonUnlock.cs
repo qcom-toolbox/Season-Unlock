@@ -1,4 +1,4 @@
-// SpookyUnlock: seasonal effects that fly or fall over the desktop when you unlock Windows.
+// Season Unlock: seasonal effects that fly or fall over the desktop when you unlock Windows.
 // Copyright (C) 2026 酷通工具箱
 //
 // This program is free software: you can redistribute it and/or modify it under the terms of
@@ -12,12 +12,12 @@
 // You should have received a copy of the GNU General Public License along with this program.
 // If not, see <https://www.gnu.org/licenses/>.
 //
-//   SpookyUnlock.exe               -> settings window (also installs, when not installed yet)
-//   SpookyUnlock.exe --play         -> play the overlay (what the unlock task runs)
+//   SeasonUnlock.exe               -> settings window (also installs, when not installed yet)
+//   SeasonUnlock.exe --play         -> play the overlay (what the unlock task runs)
 //        [--theme halloween|christmas|spring] [--sober|--full] [--sound|--mute]
 //        [--amount x] [--duration s] [--opacity x] [--nodelay]    override the saved settings
-//   SpookyUnlock.exe --install [--to <folder>]  -> install with saved settings + Start Menu shortcut
-//   SpookyUnlock.exe --uninstall    -> remove (used by Windows' installed apps list)
+//   SeasonUnlock.exe --install [--to <folder>]  -> install with saved settings + Start Menu shortcut
+//   SeasonUnlock.exe --uninstall    -> remove (used by Windows' installed apps list)
 // The installer copies this exe, registers the unlock task through the Task Scheduler API, and
 // adds shortcuts and an installed-apps entry. It never runs helper processes or deletes itself:
 // that kind of thing looked like malware persistence to Windows Defender.
@@ -46,14 +46,14 @@ using Microsoft.Win32;
 using Path = System.IO.Path;
 using WinForms = System.Windows.Forms;
 
-[assembly: AssemblyTitle("SpookyUnlock")]
-[assembly: AssemblyProduct("SpookyUnlock")]
+[assembly: AssemblyTitle("Season Unlock")]
+[assembly: AssemblyProduct("Season Unlock")]
 [assembly: AssemblyDescription("Seasonal effects that play over the desktop when you unlock Windows")]
 [assembly: AssemblyCopyright("Copyright (C) 2026 酷通工具箱. Licensed under the GNU GPL v3 or later.")]
 [assembly: AssemblyVersion("1.2.0.0")]
 [assembly: AssemblyFileVersion("1.2.0.0")]
 
-namespace SpookyUnlock
+namespace SeasonUnlock
 {
     enum Theme { Halloween, Christmas, Spring, Summer }
     enum FallStyle { Snow, Petals, Bubbles, Fireflies }
@@ -558,7 +558,7 @@ namespace SpookyUnlock
 
         public static string Dir
         {
-            get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SpookyUnlock"); }
+            get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SeasonUnlock"); }
         }
         static string FilePath { get { return Path.Combine(Dir, "settings.ini"); } }
 
@@ -609,22 +609,22 @@ namespace SpookyUnlock
 
     static class Installer
     {
-        const string TaskName = "SpookyUnlock";
-        const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\SpookyUnlock";
+        const string TaskName = "SeasonUnlock";
+        const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\SeasonUnlock";
         const int TASK_CREATE_OR_UPDATE = 6, TASK_LOGON_INTERACTIVE_TOKEN = 3;
 
         public static string Self { get { return Process.GetCurrentProcess().MainModule.FileName; } }
         public static string DefaultDir
         {
-            get { return System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "SpookyUnlock"); }
+            get { return System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "SeasonUnlock"); }
         }
         static string StartMenuLink
         {
-            get { return System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "SpookyUnlock.lnk"); }
+            get { return System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Season Unlock.lnk"); }
         }
         static string DesktopLink
         {
-            get { return System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "SpookyUnlock.lnk"); }
+            get { return System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Season Unlock.lnk"); }
         }
 
         public static bool Same(string a, string b)
@@ -688,13 +688,13 @@ namespace SpookyUnlock
         {
             try
             {
-                if (string.IsNullOrWhiteSpace(dir)) return "Choose a folder to install SpookyUnlock in.";
+                if (string.IsNullOrWhiteSpace(dir)) return "Choose a folder to install Season Unlock in.";
                 Directory.CreateDirectory(dir);
-                string exe = System.IO.Path.Combine(dir, "SpookyUnlock.exe");
+                string exe = System.IO.Path.Combine(dir, "SeasonUnlock.exe");
                 if (!Same(Self, exe))
                 {
                     try { File.Copy(Self, exe, true); }
-                    catch (IOException) { return "SpookyUnlock is busy in that folder right now. Close it there and try again."; }
+                    catch (IOException) { return "Season Unlock is busy in that folder right now. Close it there and try again."; }
                 }
                 s.Save();
                 RegisterTask(exe, s.OnLogon);
@@ -702,7 +702,7 @@ namespace SpookyUnlock
                 if (desktop) Shortcut(DesktopLink, exe);
                 using (var k = Registry.CurrentUser.CreateSubKey(UninstallKey))
                 {
-                    k.SetValue("DisplayName", "SpookyUnlock");
+                    k.SetValue("DisplayName", "Season Unlock");
                     k.SetValue("DisplayIcon", exe);
                     k.SetValue("DisplayVersion", "1.2");
                     k.SetValue("InstallLocation", dir);
@@ -722,11 +722,11 @@ namespace SpookyUnlock
             try
             {
                 string exe = InstalledExe();
-                if (exe == null) return "SpookyUnlock isn't installed anymore. Install it again.";
+                if (exe == null) return "Season Unlock isn't installed anymore. Install it again.";
                 if (CanUpdate(exe))
                 {
                     try { File.Copy(Self, exe, true); }
-                    catch (IOException) { return "The installed SpookyUnlock is busy right now. Wait a few seconds and try again."; }
+                    catch (IOException) { return "The installed Season Unlock is busy right now. Wait a few seconds and try again."; }
                 }
                 s.Save();
                 RegisterTask(exe, s.OnLogon);
@@ -756,7 +756,7 @@ namespace SpookyUnlock
             var lt = lnk.GetType();
             lt.InvokeMember("TargetPath", BindingFlags.SetProperty, null, lnk, new object[] { exe });
             lt.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, lnk, new object[] { System.IO.Path.GetDirectoryName(exe) });
-            lt.InvokeMember("Description", BindingFlags.SetProperty, null, lnk, new object[] { "SpookyUnlock settings" });
+            lt.InvokeMember("Description", BindingFlags.SetProperty, null, lnk, new object[] { "Season Unlock settings" });
             Call(lnk, "Save");
         }
 
@@ -820,10 +820,10 @@ namespace SpookyUnlock
             }
             if (has("--uninstall"))
             {
-                if (MessageBox.Show("Uninstall SpookyUnlock? The effects will stop playing when you unlock.", "SpookyUnlock",
+                if (MessageBox.Show("Uninstall Season Unlock? The effects will stop playing when you unlock.", "Season Unlock",
                         MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return 1;
                 string dir = Installer.Uninstall();
-                MessageBox.Show(UninstalledMessage(dir), "SpookyUnlock", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(UninstalledMessage(dir), "Season Unlock", MessageBoxButton.OK, MessageBoxImage.Information);
                 if (dir != null && Directory.Exists(dir)) try { Process.Start("explorer.exe", "\"" + dir + "\""); } catch { }
                 return 0;
             }
@@ -833,7 +833,7 @@ namespace SpookyUnlock
 
         static string UninstalledMessage(string dir)
         {
-            return "SpookyUnlock is uninstalled." + (dir == null ? "" :
+            return "Season Unlock is uninstalled." + (dir == null ? "" :
                 " Its program file is still in " + dir + ". Delete that folder if you don't want to keep it.");
         }
 
@@ -842,7 +842,7 @@ namespace SpookyUnlock
         static void Play(string[] args, Func<string, bool> has)
         {
             bool created;
-            var mutex = new Mutex(true, "SpookyUnlockOverlay", out created);
+            var mutex = new Mutex(true, "SeasonUnlockOverlay", out created);
             if (!created) return;
 
             var s = Settings.Load();
@@ -1236,7 +1236,7 @@ namespace SpookyUnlock
         const string Xaml = @"
 <Window xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'
         xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'
-        Title='SpookyUnlock' Width='480' SizeToContent='Height' ResizeMode='CanMinimize'
+        Title='Season Unlock' Width='480' SizeToContent='Height' ResizeMode='CanMinimize'
         WindowStartupLocation='CenterScreen' Background='{DynamicResource Bg}' Foreground='{DynamicResource Text}'
         FontFamily='Segoe UI' FontSize='13' UseLayoutRounding='True'>
   <Window.Resources>
@@ -1411,7 +1411,7 @@ namespace SpookyUnlock
     <Grid Height='128' ClipToBounds='True'>
       <Grid x:Name='Scene'/>
       <StackPanel VerticalAlignment='Bottom' Margin='24,0,24,16'>
-        <TextBlock x:Name='TitleText' Text='SpookyUnlock' FontFamily='Segoe UI Black' FontSize='28' Foreground='{DynamicResource Accent}'/>
+        <TextBlock x:Name='TitleText' Text='Season Unlock' FontFamily='Segoe UI Black' FontSize='28' Foreground='{DynamicResource Accent}'/>
         <TextBlock x:Name='Subtitle' Foreground='{DynamicResource Muted}' Margin='0,2,0,0'/>
       </StackPanel>
     </Grid>
@@ -1514,7 +1514,7 @@ namespace SpookyUnlock
       </Grid>
 
       <TextBlock Margin='0,14,0,0' FontSize='11' Foreground='{DynamicResource LabelText}' TextWrapping='Wrap'
-                 Text='SpookyUnlock 1.2. Copyright (C) 2026 酷通工具箱. Free software under the GNU GPL v3 or later, with ABSOLUTELY NO WARRANTY. Not affiliated with Microsoft.'/>
+                 Text='Season Unlock 1.2. Copyright (C) 2026 酷通工具箱. Free software under the GNU GPL v3 or later, with ABSOLUTELY NO WARRANTY. Not affiliated with Microsoft.'/>
     </StackPanel>
   </StackPanel>
 </Window>";
@@ -1707,7 +1707,7 @@ namespace SpookyUnlock
 
             try
             {
-                var icon = Assembly.GetExecutingAssembly().GetManifestResourceStream("SpookyUnlock.ico");
+                var icon = Assembly.GetExecutingAssembly().GetManifestResourceStream("SeasonUnlock.ico");
                 if (icon != null) win.Icon = BitmapFrame.Create(icon);
             }
             catch { }
@@ -1792,14 +1792,14 @@ namespace SpookyUnlock
 
             browse.Click += delegate
             {
-                using (var d = new WinForms.FolderBrowserDialog { Description = "Choose where to install SpookyUnlock", ShowNewFolderButton = true })
+                using (var d = new WinForms.FolderBrowserDialog { Description = "Choose where to install Season Unlock", ShowNewFolderButton = true })
                 {
                     string parent = System.IO.Path.GetDirectoryName(location.Text);
                     if (parent != null && Directory.Exists(parent)) d.SelectedPath = parent;
                     if (d.ShowDialog() != WinForms.DialogResult.OK) return;
                     string chosen = d.SelectedPath;
-                    if (!string.Equals(System.IO.Path.GetFileName(chosen), "SpookyUnlock", StringComparison.OrdinalIgnoreCase))
-                        chosen = System.IO.Path.Combine(chosen, "SpookyUnlock");
+                    if (!string.Equals(System.IO.Path.GetFileName(chosen), "SeasonUnlock", StringComparison.OrdinalIgnoreCase))
+                        chosen = System.IO.Path.Combine(chosen, "SeasonUnlock");
                     location.Text = chosen;
                 }
             };
@@ -1831,7 +1831,7 @@ namespace SpookyUnlock
                 win.Cursor = null;
                 if (err != null)
                 {
-                    MessageBox.Show(win, err, "SpookyUnlock", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(win, err, "Season Unlock", MessageBoxButton.OK, MessageBoxImage.Warning);
                     sync();
                     return;
                 }
@@ -1842,10 +1842,10 @@ namespace SpookyUnlock
 
             uninstall.Click += delegate
             {
-                if (MessageBox.Show(win, "Uninstall SpookyUnlock? The effects will stop playing when you unlock.", "SpookyUnlock",
+                if (MessageBox.Show(win, "Uninstall Season Unlock? The effects will stop playing when you unlock.", "Season Unlock",
                         MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
                 string dir = Installer.Uninstall();
-                MessageBox.Show(win, UninstalledMessage(dir), "SpookyUnlock", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageBox.Show(win, UninstalledMessage(dir), "Season Unlock", MessageBoxButton.OK, MessageBoxImage.Information);
                 sync();
             };
 

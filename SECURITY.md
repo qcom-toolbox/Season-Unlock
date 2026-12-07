@@ -2,17 +2,17 @@
 
 ## Reporting a problem
 
-If you find a security problem in SpookyUnlock, please report it privately rather than in a public issue: use **Security › Report a vulnerability** on this repository, or contact the repository owner through GitHub.
+If you find a security problem in Season Unlock, please report it privately rather than in a public issue: use **Security › Report a vulnerability** on this repository, or contact the repository owner through GitHub.
 
 Please include:
 
 - what the problem is and what someone could do with it
 - the steps to reproduce it
-- your Windows version and the SpookyUnlock version (shown in the exe's file properties)
+- your Windows version and the Season Unlock version (shown in the exe's file properties)
 
 You'll get a reply as soon as possible. This is a hobby project with no bug bounty and no guaranteed response time.
 
-## What SpookyUnlock can and can't do
+## What Season Unlock can and can't do
 
 - It runs with **your normal user rights**. It never asks for admin rights and never uses them.
 - It changes things **only for your user**: one scheduled task, its own settings file, optional shortcuts, and one installed-apps entry under `HKEY_CURRENT_USER`.
@@ -21,4 +21,4 @@ You'll get a reply as soon as possible. This is a hobby project with no bug boun
 
 ## Antivirus warnings
 
-Release builds are not code-signed. Because SpookyUnlock sets up a task that runs when you unlock Windows, antivirus software can occasionally flag a new build. Only run builds you compiled yourself from this source with `build.ps1`, or got from this repository.
+Release builds are not code-signed. Because Season Unlock sets up a task that runs when you unlock Windows, antivirus software can occasionally flag a new build. Only run builds you compiled yourself from this source with `build.ps1`, or got from this repository.
